@@ -1,0 +1,172 @@
+/* ===== الأساسيات والخلفية المتحركة ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #0f172a, #306fd4b6, #850000, #1e1b4b);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    padding: 20px;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== تصميم Glassmorphism للكارت ===== */
+.glass-card {
+    background: rgba(8, 8, 8, 0.479);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    color: #ffffff;
+    position: relative;
+    z-index: 10;
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease;
+}
+
+/* ===== زرار المشاركة الجديد في الزاوية ===== */
+.share-corner-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    z-index: 20;
+    transform: translateZ(40px); /* يخليه طاير فوق الـ 3D Card */
+}
+
+.share-corner-btn:hover {
+    background: rgba(255, 255, 255, 0.2.5);
+    transform: translateZ(40px) scale(1.1); /* بنحافظ على الـ Z axis مع الـ scale */
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ===== صورة البروفايل ===== */
+.profile-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    padding: 5px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transform: translateZ(30px);
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transform: translateZ(20px);
+}
+
+p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 25px;
+    transform: translateZ(20px);
+}
+
+/* ===== زراير السوشيال (Links) ===== */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: translateZ(10px);
+    max-height: 45vh; 
+    overflow-y: auto;
+    padding-right: 8px; 
+    padding-bottom: 5px;
+}
+
+/* تظبيط شكل السكرول بار */
+.links-container::-webkit-scrollbar {
+    width: 6px;
+}
+.links-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.links-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+.links-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.link-btn {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.link-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ===== أشكال طايرة في الخلفية ===== */
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    filter: blur(40px);
+    z-index: 1;
+}
+.circle-1 {
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    left: -50px;
+    background: rgba(139, 92, 246, 0.4);
+}
+.circle-2 {
+    width: 400px;
+    height: 400px;
+    bottom: -100px;
+    right: -50px;
+    background: rgba(59, 130, 246, 0.4);
+}
